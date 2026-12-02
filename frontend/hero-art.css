@@ -1,0 +1,300 @@
+/* The four paper objects share the same light source and shallow right edge. */
+.heroArt {
+  position: absolute;
+  width: min(25%, 285px);
+  aspect-ratio: 1.2;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  container-type: inline-size;
+  pointer-events: none;
+  --paper: light-dark(#e4eac7, #dae3e2);
+  --leaf: light-dark(#acc78e, #89ada9);
+  --edge: light-dark(#829b70, #607e80);
+  --print: light-dark(#52755a, #416668);
+  --shadow: light-dark(#16392cb3, #0c1b2399);
+}
+.artFloat,
+.artScene {
+  position: absolute;
+  inset: 0;
+}
+.artScene {
+  opacity: 0;
+  filter: drop-shadow(2cqw 4cqw 0 var(--shadow));
+}
+.artScene.visible {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .artScene {
+    transition: opacity 850ms ease-in-out;
+  }
+  .artFloat {
+    animation: artFloat 7.5s ease-in-out infinite;
+  }
+  @keyframes artFloat {
+    0%,
+    100% {
+      transform: translateY(2px);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+}
+.calendarSheet,
+.feeSlip,
+.examSheet,
+.studentCard {
+  position: absolute;
+  background: var(--paper);
+  border-radius: 2.5cqw;
+  box-shadow:
+    1cqw 1cqw var(--edge),
+    2cqw 2cqw var(--edge);
+  transform: rotate(-9deg) skewY(-3deg);
+}
+.calendarSheet {
+  inset: 19% 18% 13% 14%;
+  background: linear-gradient(var(--leaf) 0 25%, var(--paper) 25%);
+}
+.calendarRings {
+  position: absolute;
+  inset: -9% 13% auto;
+  display: flex;
+  justify-content: space-between;
+}
+.calendarRings i {
+  height: 10cqw;
+  width: 3cqw;
+  border-radius: 2cqw;
+  background: linear-gradient(90deg, light-dark(#dae8bb, #c3d4d3), light-dark(#9bb882, #7ca2a1) 65%);
+  box-shadow: 0.8cqw 1.1cqw var(--print);
+}
+.calendarGrid {
+  position: absolute;
+  inset: 35% 12% 15%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5cqw;
+}
+.calendarGrid i {
+  border-radius: 0.8cqw;
+  background: light-dark(#b5c7a2, #a9bdbc);
+}
+.calendarGrid i:nth-child(3n + 1) {
+  background: light-dark(#749975, #6c9592);
+}
+.checkSeal {
+  position: absolute;
+  right: -15%;
+  bottom: -7%;
+  width: 37%;
+  aspect-ratio: 1;
+  background: light-dark(#bed990, #9dcbbd);
+  border: 1cqw solid light-dark(#e0eaba, #d0e2db);
+  border-radius: 50%;
+  box-shadow: 1cqw 1.4cqw light-dark(#78996a, #698f89);
+  display: grid;
+  place-items: center;
+}
+.checkSeal i,
+.gradeCircle::after {
+  content: "";
+  display: block;
+  width: 50%;
+  height: 27%;
+  border: solid light-dark(#345e48, #305853);
+  border-width: 0 0 1.8cqw 1.8cqw;
+  transform: translateY(-15%) rotate(-45deg);
+}
+.feeSlip {
+  inset: 9% 31% 14% 21%;
+  background: linear-gradient(110deg, light-dark(#edf0d5, #e4e8df), var(--paper));
+}
+.feeSlip::before,
+.examSheet::before {
+  content: "";
+  position: absolute;
+  top: 14%;
+  left: 12%;
+  width: 43%;
+  height: 5%;
+  border-radius: 1cqw;
+  background: var(--print);
+}
+.receiptLines,
+.examLines,
+.idLines {
+  position: absolute;
+  inset: 32% 13% 26%;
+  background: repeating-linear-gradient(
+    to bottom,
+    light-dark(#a0b693, #95adaa) 0 1.2cqw,
+    transparent 1.2cqw 5.2cqw
+  );
+}
+.feeSlip > i {
+  position: absolute;
+  inset: auto 12% 14% 55%;
+  height: 5%;
+  background: var(--print);
+}
+.coinStack {
+  position: absolute;
+  width: 33%;
+  height: 19%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    light-dark(#c3ca86, #ceb48a) 0 45%,
+    light-dark(#a4ad6d, #ad926e) 46% 50%,
+    light-dark(#dfe6a2, #ecdbbb) 51% 63%,
+    light-dark(#b6c27e, #bda17b) 64%
+  );
+  box-shadow:
+    0 1.8cqw light-dark(#85935f, #8e785d),
+    0 2.8cqw light-dark(#d1d99a, #ddc7a2),
+    0 4.5cqw light-dark(#819265, #917960),
+    0 5.4cqw light-dark(#c3cf8a, #cfb68b),
+    0 7.2cqw light-dark(#849363, #8f795c);
+}
+.rearCoins {
+  right: 9%;
+  bottom: 30%;
+}
+.frontCoins {
+  right: 25%;
+  bottom: 15%;
+  transform: scale(0.9);
+}
+.bookStack {
+  position: absolute;
+  inset: 26% 18% 17% 15%;
+  transform: rotate(-13deg) skewX(8deg);
+  border-radius: 1cqw 2.5cqw 3cqw 1cqw;
+  background: light-dark(#809e77, #758da0);
+  box-shadow:
+    0 1cqw light-dark(#b4c69f, #b7c6cd),
+    0 2cqw light-dark(#d5dbb6, #dee3dc),
+    0 3.5cqw light-dark(#76936b, #667f90),
+    1cqw 5cqw light-dark(#d1dabb, #c8d3d3),
+    1cqw 6.4cqw light-dark(#6a8865, #556f7b);
+}
+.examSheet {
+  inset: 11% 25% 28% 22%;
+  transform: rotate(-5deg) skewX(7deg);
+}
+.gradeCircle {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 10%;
+  top: 10%;
+  width: 23%;
+  aspect-ratio: 1;
+  border: 1cqw solid light-dark(#709470, #70938f);
+  border-radius: 50%;
+}
+.gradeCircle::after {
+  border-width: 0 0 1cqw 1cqw;
+}
+.examLines {
+  inset: 44% 15% 13%;
+}
+.artPencil {
+  position: absolute;
+  top: 64%;
+  left: 36%;
+  width: 53%;
+  height: 5%;
+  transform: rotate(-38deg);
+  background: linear-gradient(
+    to right,
+    transparent 0 12%,
+    light-dark(#b2ca89, #d1b387) 12% 86%,
+    light-dark(#e5e7c0, #d9dedc) 86% 90%,
+    light-dark(#8da07a, #87969b) 90%
+  );
+  border-radius: 0 1cqw 1cqw 0;
+}
+.artPencil::before {
+  content: "";
+  position: absolute;
+  inset: 0 87% 0 0;
+  background: linear-gradient(to right, light-dark(#385844, #364249) 0 30%, light-dark(#e6d8aa, #d7bf97) 30%);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.studentCard {
+  inset: 28% 12% 18% 15%;
+}
+.backCard {
+  transform: translate(-4%, -17%) rotate(-18deg);
+  background: light-dark(#98b68a, #809eac);
+}
+.frontCard {
+  transform: rotate(-6deg);
+  background: linear-gradient(var(--leaf) 0 19%, var(--paper) 19%);
+}
+.cardSlot {
+  position: absolute;
+  top: 6%;
+  left: 41%;
+  height: 5%;
+  width: 18%;
+  border-radius: 1cqw;
+  background: light-dark(#67846b, #557779);
+}
+.idPortrait {
+  position: absolute;
+  inset: 33% 55% 13% 9%;
+  background: light-dark(#bad0a4, #b3c9c5);
+  border-radius: 1.5cqw;
+  overflow: hidden;
+}
+.idPortrait::before,
+.idPortrait::after {
+  content: "";
+  position: absolute;
+  background: var(--print);
+  border-radius: 50%;
+}
+.idPortrait::before {
+  inset: 12% 30% 40%;
+}
+.idPortrait::after {
+  inset: 59% 9% -42%;
+}
+.idLines {
+  inset: 36% 10% 33% 51%;
+}
+.idBarcode {
+  position: absolute;
+  inset: 72% 15% 16% 51%;
+  background: repeating-linear-gradient(
+    90deg,
+    light-dark(#789573, #6e898b) 0 1.2cqw,
+    transparent 1.2cqw 2cqw,
+    light-dark(#789573, #6e898b) 2cqw 2.6cqw,
+    transparent 2.6cqw 4cqw
+  );
+}
+
+@media (max-width: 850px) {
+  .heroArt {
+    width: 22%;
+    right: 1%;
+  }
+}
+@media (max-width: 640px) {
+  .heroArt {
+    top: 15px;
+    right: 12px;
+    width: clamp(72px, 18vw, 108px);
+    transform: none;
+  }
+  .composer:not(.compact) .composerBody > :is(h2, p) {
+    max-width: calc(100% - clamp(68px, 18vw, 108px));
+  }
+}

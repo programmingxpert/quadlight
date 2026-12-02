@@ -1,0 +1,32 @@
+{
+  "attendance": {
+    "title": "Alliance attendance policy · p. 1",
+    "url": "https://www.alliance.edu.in/wp-content/uploads/2026/02/Attendance-Policy.pdf",
+    "passages": {
+      "ug": "For undergraduate programs, Alliance sets a 75% attendance minimum for the semester-end examination.",
+      "pg": "For postgraduate programs, Alliance sets an 80% attendance minimum for the semester-end examination.",
+      "medical": "Medical leave requires certification by the resident medical officer. Students must apply within two working days of returning.",
+      "medical_limit": "Up to 10% medical leave may be granted once in a two-year block. Attendance credited this way is capped at 75% for UG and 80% for PG and does not earn attendance marks.",
+      "events": "Qualifying off-campus events can receive up to 10% event leave per semester. The responsible university authority must certify participation. Coordinators have two working days after the event or return to record it in the ERP.",
+      "exceptions": "The university considers documented exceptional circumstances individually. Examples include representing the university, state or country in competitions, startup commitments and family tragedies."
+    }
+  },
+  "scripts": {
+    "title": "Alliance evaluated answer script policy · p. 1",
+    "url": "https://www.alliance.edu.in/wp-content/uploads/2026/02/Evaluated-Answer-Script-Policy.pdf",
+    "passages": {
+      "viewing": "Request access from the Registrar (Examination & Evaluation). After approval, the examination department arranges supervised viewing of the scanned answer script.",
+      "fee": "The published policy sets a minimum viewing fee of ₹500 per subject.",
+      "faculty": "For a theory paper, a subject faculty expert may be available during viewing if needed."
+    }
+  },
+  "ragging": {
+    "title": "Alliance anti-ragging policy",
+    "url": "https://www.alliance.edu.in/anti-ragging-policy/",
+    "passages": {
+      "report": "Students who experience or witness ragging can tell a faculty member, university administrator, the Student Affairs and Grievances Committee or a staff member they trust. Alliance states that it keeps these reports confidential.",
+      "contact": "Alliance lists the round-the-clock anti-ragging helpline at 1800-180-5522 and helpline@antiragging.in.",
+      "review": "The Anti-Ragging Committee reviews reported incidents. The university lists possible consequences including suspension, loss of benefits and expulsion."
+    }
+  }
+}

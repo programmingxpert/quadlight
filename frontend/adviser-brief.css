@@ -1,0 +1,299 @@
+.briefLink,
+.briefSummary button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+.briefLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  white-space: nowrap;
+}
+.briefLink:hover,
+.briefSummary button {
+  text-decoration: underline;
+}
+.adviserBrief {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  width: min(31rem, 100%);
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: -8px 0 40px #10182026;
+  overscroll-behavior: contain;
+}
+.adviserBrief[open] {
+  display: flex;
+  flex-direction: column;
+}
+.adviserBrief::backdrop {
+  background: #10182066;
+}
+body:has(.adviserBrief[open]) {
+  overflow: hidden;
+}
+.briefHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.4rem clamp(1rem, 5vw, 1.6rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--header);
+}
+.briefKicker,
+.briefCourseId {
+  color: var(--teal);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+}
+.briefHeader h2 {
+  margin: 0.25rem 0;
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.briefHeader p {
+  margin: 0;
+  color: var(--muted);
+}
+.briefClose,
+.briefRetry {
+  display: inline-grid;
+  place-items: center;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.55rem;
+}
+.briefBody {
+  padding: 1.25rem clamp(1rem, 5vw, 1.6rem) 2rem;
+  overflow-y: auto;
+}
+.briefSummary {
+  margin: 0 0 1.25rem;
+  line-height: 1.55;
+}
+.briefSummary button {
+  display: inline;
+  text-align: inherit;
+}
+.briefBody h3,
+.briefCourse h4 {
+  font:
+    650 1.08rem/1.25 "Bricolage Grotesque Variable",
+    sans-serif;
+  margin: 0;
+}
+.briefFees {
+  padding: 1rem;
+  background: var(--selected);
+  border-radius: 0.85rem;
+}
+.briefFees dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.85rem 0 0;
+}
+.briefFees dt,
+.briefCourse th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.briefFees dd {
+  margin: 0.15rem 0 0;
+  font-weight: 650;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.briefFees dd,
+.briefCourse {
+  font-variant-numeric: tabular-nums;
+}
+.briefCourses {
+  margin-top: 1.5rem;
+}
+.examMarksChart {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--field);
+}
+.examMarksChart ul {
+  list-style: none;
+  margin: 0.9rem 0 0.35rem;
+  padding: 0;
+}
+.examMarksChart li + li {
+  margin-top: 0.65rem;
+}
+.examMarkLabel,
+.examMarkAxis {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.examMarkLabel {
+  font-size: 0.92rem;
+}
+.examMarkLabel > span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.examMarkLabel small {
+  margin-right: 0.45em;
+}
+.examMarkLabel small,
+.examMarkAxis,
+.examMarksChart p {
+  color: var(--muted);
+  font-size: 0.77rem;
+}
+.examMarkTrack {
+  position: relative;
+  height: 0.42rem;
+  margin-top: 0.22rem;
+  background: var(--track);
+  border-radius: 1rem;
+}
+.examMarkTrack i {
+  position: absolute;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--chart-b);
+}
+.examMarksChart [data-rank="Highest"] i {
+  background: var(--status-strong);
+}
+.examMarksChart [data-rank="Lowest"] i {
+  background: var(--status-below);
+}
+.briefCourse {
+  margin-top: 0.65rem;
+  padding: 0.9rem 1rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+}
+.briefCourse h4 {
+  margin: 0.2rem 0 0.75rem;
+}
+.briefAttendance {
+  margin: 0 0 0.75rem;
+}
+.recovery {
+  margin: 0 0 0.8rem;
+}
+.attendanceLine,
+.recoveryFields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+.attendanceLine {
+  justify-content: space-between;
+  font-size: 0.92rem;
+}
+.attendanceStatus {
+  padding: 0.18rem 0.55rem;
+  border-radius: 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.recovery summary {
+  margin: 0.55rem 0 0;
+  color: var(--teal);
+}
+.recoveryFields {
+  align-items: end;
+  margin-top: 0.75rem;
+}
+.recoveryFields label {
+  flex: 1 1 8rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.recoveryFields small {
+  color: var(--muted);
+}
+.recoveryFields input,
+.recoveryFields select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.recoveryResult {
+  margin-top: 0.65rem;
+  background: var(--tint);
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.5rem;
+}
+.recoveryResult p,
+.recoveryNote {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.recoveryNote {
+  margin-top: 0.7rem;
+}
+.recoveryNote a {
+  color: var(--teal);
+  text-underline-offset: 0.15em;
+}
+.briefCourse table {
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  table-layout: fixed;
+}
+.briefCourse th,
+.briefCourse td {
+  padding: 0.45rem 0 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.briefCourse td {
+  padding-top: 0.1rem;
+  font-weight: 600;
+}
+.briefCourse:focus,
+.briefFees:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .adviserBrief[open] {
+    animation: brief-enter 0.18s ease-out;
+  }
+  @keyframes brief-enter {
+    from {
+      transform: translateX(2rem);
+      opacity: 0.3;
+    }
+  }
+}
