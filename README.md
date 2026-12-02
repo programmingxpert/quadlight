@@ -128,14 +128,24 @@ Open the Vite URL. API requests are proxied to port 8010. Set `UNIVERSITY_DB_PAT
 
 ## Cloudflare deployment
 
-Build the frontend, then deploy from `cloudflare/` using a Cloudflare account with access to the configured zone. The staging script copies an explicit list of backend modules and data files into the Worker bundle. Only `frontend/dist` is served as static content. Python dependencies are listed in `cloudflare/pyproject.toml`.
+Build the frontend, then deploy from `cloudflare/` using a Cloudflare account with access to the configured zone. Have Node.js, Python and uv 0.13.4 or later on the command path. The staging script copies the backend and its two SQLite snapshots into the Worker. Only `frontend/dist` is served as static content. Python dependencies are locked in `cloudflare/pylock.toml`.
 
 ```sh
 npm ci --prefix frontend
 npm run build --prefix frontend
 cd cloudflare
-uvx --from workers-py pywrangler deploy
-npx wrangler secret put DEEPSEEK_API_KEY
+uvx --from workers-py==1.17.9 pywrangler sync
+npx wrangler@4.136.1 login
+npx wrangler@4.136.1 deploy
+npx wrangler@4.136.1 secret put DEEPSEEK_API_KEY
 ```
 
-The Worker’s custom domain is `quadlight.zeyuki.app`. Keep the DeepSeek key in a Worker secret and in the ignored local `.env` during development. The React build needs no API key.
+The Worker’s custom domain is `quadlight.zeyuki.app`. Keep the DeepSeek key in a Worker secret and in the ignored local `.env` during development. On subsequent deploys the secret persists. The public demo limits DeepSeek planning to approximately 30 calls per minute per Cloudflare location. Dashboard reads and built-in fee and calendar queries run independently of that quota.
+
+## Verify a deployment
+
+From the repository root, run the following check against either the hosted app or a local server. It compares the API and streamed follow-ups with independent SQL queries against the repository fixtures. It checks matching student IDs and balances, adviser marks and attendance, course review, fee deadlines and the demo calendar. The optional `--with-planner` flag also checks a live DeepSeek-generated query.
+
+```sh
+python scripts/check_deployment.py https://quadlight.zeyuki.app --with-planner
+```

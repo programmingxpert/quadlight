@@ -5,6 +5,9 @@
   "compatibility_flags": ["python_workers"],
   "workers_dev": false,
   "preview_urls": false,
+  "ratelimits": [
+    {"name": "PLANNER_LIMIT", "namespace_id": "8346192", "simple": {"limit": 30, "period": 60}}
+  ],
   "routes": [{"pattern": "quadlight.zeyuki.app", "custom_domain": true}],
   "assets": {
     "directory": "../frontend/dist",

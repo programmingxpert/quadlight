@@ -275,6 +275,14 @@ def authorize(action, arg1, arg2, database, source):
 
 def retrieve(db, sql, parameters):
     deadline = time.monotonic() + 2
+    remaining_batches = 5000
+
+    def over_budget():
+        # Workers can hold the clock still during CPU-only work.
+        nonlocal remaining_batches
+        remaining_batches -= 1
+        return remaining_batches <= 0 or time.monotonic() > deadline
+
     db.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH, 10000)
     db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 500000)
     tables = set()
@@ -290,7 +298,7 @@ def retrieve(db, sql, parameters):
         return decision
 
     db.set_authorizer(track_read)
-    db.set_progress_handler(lambda: int(time.monotonic() > deadline), 1000)
+    db.set_progress_handler(over_budget, 1000)
     cursor = db.execute(sql, parameters)
     if not cursor.description:
         raise ValueError("The question requires a data retrieval query.")
@@ -382,8 +390,17 @@ For scheduled campus activities, use the separate demo calendar with {"analysis"
         url = "https://api.deepseek.com/chat/completions"
         headers = {"Authorization": "Bearer " + config["DEEPSEEK_API_KEY"]}
         if sys.platform == "emscripten":
-            from workers import fetch
             import asyncio
+            from js import Object
+            from workers import env, fetch
+
+            quota = Object.new()
+            quota.key = "quadlight-planner"
+            capacity = await env.PLANNER_LIMIT.limit(quota)
+            if not capacity.success:
+                raise HTTPException(
+                    429, "The demo planner is busy. Please try again in a minute."
+                )
 
             try:
                 async with asyncio.timeout(35):
