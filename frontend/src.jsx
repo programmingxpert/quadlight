@@ -429,6 +429,7 @@ function Result({ item }) {
           rows={rows}
           truncated={truncated}
           cutoff={parameters.cutoff}
+          chartQuestion={[...(item.clarifications ?? []).map(turn => turn.question), item.question].join(" ")}
         />
       )}
       {item.matching_students && (

@@ -10,6 +10,7 @@ Ask a campus question in plain English, inspect the SQL behind the answer, then 
 
 | Question or action | What Quadlight does |
 | --- | --- |
+| “Show the attendance percentage for every BCA student” | Automatically charts the returned attendance values. Select a band to inspect its students in the table. Asking for attendance and exam marks together produces a scatter plot when paired values are available. |
 | “Which department is doing best?” | Asks which measure to use. Reply “attendance” to rank departments with supporting class counts. |
 | “Do students with attendance below 75% score lower on exams?” | Pairs attendance and marks within each course, reports group sizes and explains the limits of an observational comparison. |
 | Open **View matching students** and select a name | Opens the adviser brief with fee balance, course marks and an attendance recovery calculator. |
@@ -40,7 +41,7 @@ flowchart TD
     Output --> Browser
 ```
 
-The server supplies DeepSeek with the question, schema, campus date, policy passages and recent query context. SQLite executes the query locally to the backend. The agent restricts table reads and SQL functions, checks the returned values and can request one revision of a failed model-generated plan or query. The browser renders result tables, SVG and CSS charts, and saves conversation history in its own storage.
+The server supplies DeepSeek with the question, schema, campus date, policy passages and recent query context. SQLite executes the query locally to the backend. The agent restricts table reads and SQL functions, checks the returned values and can request one revision of a failed model-generated plan or query. React uses Apache ECharts for automatic answer charts and custom SVG and CSS for the dashboard and adviser views. The browser saves conversation history in its own storage and can chart previously saved results.
 
 ## Primary database
 

@@ -1,0 +1,52 @@
+.answerChart {
+  min-width: 0;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  margin: 0 0 1rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+}
+.answerChartHead,
+.answerChartControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.65rem 1.1rem;
+}
+.answerChartHead h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.answerChartHead h2::first-letter {
+  text-transform: uppercase;
+}
+.answerChartHead p {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.answerChartControls {
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+.answerChartControls label {
+  display: grid;
+  gap: 0.15rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.answerChartControls select {
+  max-width: min(48vw, 13rem);
+  padding: 0.28rem 0.45rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+.answerChartCanvas {
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.65rem;
+}
